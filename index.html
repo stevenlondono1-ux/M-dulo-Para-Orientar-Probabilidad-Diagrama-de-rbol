@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo: Diagrama de Árbol · Probabilidad</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(145deg, #e2f0f5 0%, #cae3ed 100%);
+      min-height: 100vh;
+      color: #103b4b;
+    }
+    .contenedor-modulo {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 25px;
+    }
+
+    /* CABECERA CON ESCUDO */
+    .cabecera-modulo {
+      background: white;
+      border-radius: 70px;
+      padding: 25px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 30px -10px #1e4f5e50;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .escudo-udea {
+      flex-shrink: 0;
+      width: 90px;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .escudo-udea img {
+      width: 100%;
+      height: auto;
+      max-width: 90px;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .escudo-udea img:hover {
+      transform: scale(1.02);
+    }
+
+    .titulos-container {
+      flex: 1;
+      text-align: center;
+    }
+
+    .titulos-container h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #0f6c7e;
+      margin-bottom: 5px;
+    }
+
+    .titulos-container h2 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #b4510a;
+    }
+
+    /* pestañas */
+    .navegacion-secciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0 30px;
+    }
+    .btn-seccion {
+      background: #dcf0f7;
+      border: none;
+      padding: 18px 40px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      border-radius: 70px;
+      color: #115768;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #799ca8;
+      transition: 0.1s;
+      border: 2px solid #b5deec;
+      min-width: 190px;
+    }
+    .btn-seccion.activo {
+      background: #f3b33d;
+      color: #06313b;
+      box-shadow: 0 7px 0 #9e701f;
+      transform: translateY(-2px);
+      border-color: #ffda8b;
+    }
+    .seccion { display: none; }
+    .seccion.activa { display: block; }
+
+    /* paneles */
+    .panel-elegante {
+      background: white;
+      border-radius: 60px;
+      padding: 40px;
+      box-shadow: 0 20px 35px -10px #1d5768;
+      margin-bottom: 35px;
+      border: 2px solid #c7e7f2;
+    }
+    .encabezado-panel {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      border-bottom: 3px dashed #f3b33d;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+    .encabezado-panel h3 { font-size: 2rem; color: #024855; }
+
+    /* definición */
+    .definicion-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .definicion-texto { flex: 2; }
+    .definicion-texto p {
+      background: #effaff;
+      padding: 25px;
+      border-radius: 40px;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+    }
+    .destacado-multi {
+      flex: 1;
+      background: #0f687b;
+      color: white;
+      padding: 30px;
+      border-radius: 50px;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    
+    /* REPRODUCTOR DE VOZ (SERIO, SIN MÚSICA) */
+    .audio-player-container {
+      background: #e5f3fa;
+      border-radius: 60px;
+      padding: 25px;
+      margin-top: 25px;
+      border: 2px solid #f3b33d;
+    }
+    
+    .audio-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #024855;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .audio-btn {
+      background: #1f8a9c;
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-bottom: 4px solid #0b5563;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 100px;
+      justify-content: center;
+    }
+    
+    .audio-btn:hover {
+      background: #2ca5ba;
+      transform: translateY(-2px);
+    }
+    
+    .audio-btn.stop {
+      background: #b13e3e;
+      border-bottom-color: #7a2b2b;
+    }
+    
+    .audio-progress-area {
+      flex: 2;
+      min-width: 300px;
+      background: white;
+      border-radius: 50px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .progress-bar {
+      flex: 3;
+      height: 10px;
+      background: #d0e4ec;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      min-width: 150px;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #f3b33d;
+      border-radius: 10px;
+      width: 0%;
+    }
+    
+    .time-label {
+      font-family: monospace;
+      font-size: 1.1rem;
+      color: #024855;
+      min-width: 85px;
+    }
+    
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 8px 15px;
+      border-radius: 40px;
+    }
+    
+    .volume-control input {
+      width: 80px;
+      height: 6px;
+      border-radius: 10px;
+      accent-color: #f3b33d;
+    }
+
+    /* VIDEO CON CONTROLES COMPLETOS */
+    .video-real-container {
+      background: #043f4b;
+      border-radius: 70px;
+      padding: 30px;
+      color: white;
+      border: 4px solid #f3b33d;
+    }
+    .video-titulo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .video-titulo span {
+      background: #f3b33d;
+      color: #03323e;
+      padding: 12px 35px;
+      border-radius: 70px;
+      font-size: 1.6rem;
+    }
+    .video-frame {
+      width: 100%;
+      background: #0b1f24;
+      border-radius: 50px;
+      padding: 25px;
+      box-shadow: inset 0 0 0 3px #7fc6d8;
+    }
+    
+    .video-frame video {
+      width: 100%;
+      max-height: 500px;
+      border-radius: 40px;
+      background: #000;
+      display: block;
+    }
+    
+    .custom-video-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+      padding: 15px 20px;
+      background: #1a3f48;
+      border-radius: 60px;
+      flex-wrap: wrap;
+    }
+    
+    .control-btn {
+      background: #2a5f6e;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .control-btn:hover {
+      background: #f3b33d;
+      color: #022e38;
+    }
+    
+    .video-progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #2a5f6e;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      min-width: 150px;
+    }
+    
+    .video-progress-fill {
+      height: 100%;
+      background: #f3b33d;
+      border-radius: 10px;
+      width: 0%;
+    }
+    
+    .video-time-display {
+      color: #e0e0e0;
+      font-family: monospace;
+      font-size: 1.1rem;
+      min-width: 120px;
+    }
+    
+    .video-volume-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .video-volume-control input {
+      width: 80px;
+      height: 6px;
+      border-radius: 10px;
+      accent-color: #f3b33d;
+    }
+
+    .video-pasos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .paso-explicacion {
+      background: #e2f2f7;
+      color: #02313b;
+      border-radius: 50px;
+      padding: 25px;
+      flex: 1 1 240px;
+      border-left: 15px solid #f3b33d;
+    }
+
+    /* ejemplos cards */
+    .ejemplos-grid, .ejercicios-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+    .ejemplo-card, .ejercicio-card {
+      flex: 1 1 280px;
+      background: #ecf9ff;
+      border-radius: 50px;
+      padding: 30px;
+      box-shadow: 0 12px 0 #97b7c2;
+    }
+
+    .ejemplo-arbol-container {
+      margin-top: 35px;
+      background: #cde3ec;
+      border-radius: 60px;
+      padding: 30px;
+    }
+    
+    /* CANVAS CONTAINERS */
+    .canvas-wrapper {
+      background: #04333e;
+      border-radius: 60px;
+      padding: 25px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+    }
+    
+    .canvas-wrapper-principal {
+      background: #04333e;
+      border-radius: 60px;
+      padding: 25px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+    }
+    
+    #canvasArbol, #canvasArbolEjemplo {
+      background: white;
+      border-radius: 30px;
+      display: block;
+      min-width: 1000px;
+      width: auto;
+      height: auto;
+    }
+    
+    .total-box, .total-box-ejemplo {
+      background: #f3b33d;
+      font-size: 2rem;
+      padding: 20px 40px;
+      border-radius: 70px;
+      font-weight: 800;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .input-respuesta {
+      width: 100px;
+      padding: 15px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      border: 3px solid #f3b33d;
+      text-align: center;
+    }
+    .btn-verificar {
+      background: #118c9e;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 60px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="contenedor-modulo">
+
+  <!-- CABECERA CON ESCUDO UdeA -->
+  <div class="cabecera-modulo">
+    <div class="escudo-udea">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Escudo-UdeA.svg/500px-Escudo-UdeA.svg.png" 
+           alt="Escudo Universidad de Antioquia"
+           title="Universidad de Antioquia">
+    </div>
+    <div class="titulos-container">
+      <h1>Módulo Para Orientar Probabilidad</h1>
+      <h2>Diagrama de Árbol</h2>
+    </div>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <div class="navegacion-secciones">
+    <button class="btn-seccion activo" data-sec="1">📘 Definición</button>
+    <button class="btn-seccion" data-sec="2">🎬 Video explicativo</button>
+    <button class="btn-seccion" data-sec="3">📦 Ejemplos</button>
+    <button class="btn-seccion" data-sec="4">✏️ Ejercicios</button>
+  </div>
+
+  <!-- SECCIÓN 1: DEFINICIÓN -->
+  <div id="seccion1" class="seccion activa">
+    <div class="panel-elegante">
+      <div class="encabezado-panel">
+        <span class="icono-mediano">📐</span>
+        <h3>¿Qué es un diagrama de árbol?</h3>
+      </div>
+      <div class="definicion-grid">
+        <div class="definicion-texto">
+          <p id="definicionTexto">🌳 <strong>Diagrama de árbol</strong>: Un diagrama de árbol es una representación gráfica utilizada para mostrar todos los posibles resultados de un experimento aleatorio de manera estructurada y organizada. Es una representación visual del espacio muestral, una herramienta que ayuda a enumerar los resultados de un experimento secuencial y calcular sus probabilidades. Cada <strong>rama</strong> es una opción, y las <strong>hojas</strong> son resultados finales.</p>
+          <p>🔢 <strong>Multiplicación:</strong> si hay <em>a</em> opciones en la primera etapa y <em>b</em> en la segunda, el total es a × b.</p>
+        </div>
+        <div class="destacado-multi">
+          <span style="font-size:3rem;">✖️</span><br>
+          Total = (op1) × (op2) × (op3) ...<br>
+          Ej: 2×3×2 = 12
+        </div>
+      </div>
+
+      <!-- REPRODUCTOR DE VOZ CON LA DEFINICIÓN (SERIO, SIN MÚSICA) -->
+      <div class="audio-player-container">
+        <div class="audio-title">
+          <span>🔊</span> Escucha la definición (voz sintética)
+        </div>
+        
+        <div class="audio-controls">
+          <button class="audio-btn" id="playAudioBtn">▶️ Reproducir</button>
+          <button class="audio-btn" id="pauseAudioBtn">⏸️ Pausar</button>
+          <button class="audio-btn stop" id="stopAudioBtn">⏹️ Detener</button>
+          
+          <div class="audio-progress-area">
+            <div class="progress-bar" id="audioProgressBar">
+              <div class="progress-fill" id="audioProgressFill"></div>
+            </div>
+            <span class="time-label" id="audioTimeDisplay">0:00 / 0:45</span>
+            <div class="volume-control">
+              <span>🔊</span>
+              <input type="range" id="audioVolume" min="0" max="1" step="0.1" value="1">
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:10px; font-size:0.9rem; color:#0a4b5a;">
+      </div>
+    </div>
+
+    <!-- Árbol interactivo principal -->
+    <div class="panel-elegante">
+      <h3 style="margin-bottom:20px;">⚙️ Construye tu propio árbol</h3>
+      <div id="variablesMini" style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:25px;"></div>
+      <button class="audio-btn" onclick="actualizarYdibujarArbol()">🌳 Generar diagrama de árbol</button>
+      <div class="canvas-wrapper-principal" id="canvasWrapperPrincipal">
+        <canvas id="canvasArbol" width="1200" height="800"></canvas>
+      </div>
+      <div class="total-box" id="totalDisplay">Total: 0 combinaciones</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: VIDEO CON CONTROLES COMPLETOS -->
+  <div id="seccion2" class="seccion">
+    <div class="video-real-container">
+      
+      <div class="video-titulo">
+        <span>🎬 VIDEO: Diagrama de Árbol - Ejemplos</span>
+      </div>
+
+      <div class="video-frame">
+        <video id="miVideo" preload="auto" style="width:100%; max-height:500px; border-radius:40px;">
+          <source src="https://raw.githubusercontent.com/stevenlondono1-ux/Video-diagrama-de-arbol/main/%F0%9F%94%B4Diagrama%20de%20%C3%81rbol%20%20Ejemplos.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+        
+        <div class="custom-video-controls">
+          <button class="control-btn" onclick="document.getElementById('miVideo').play()">▶️</button>
+          <button class="control-btn" onclick="document.getElementById('miVideo').pause()">⏸️</button>
+          <button class="control-btn" onclick="document.getElementById('miVideo').currentTime -= 10">⏪10</button>
+          <button class="control-btn" onclick="document.getElementById('miVideo').currentTime += 10">10⏩</button>
+          
+          <div class="video-progress-bar" onclick="seekVideo(event)">
+            <div class="video-progress-fill" id="videoProgressFill"></div>
+          </div>
+          
+          <span class="video-time-display" id="videoTimeDisplay">0:00 / 0:00</span>
+          
+          <div class="video-volume-control">
+            <span>🔊</span>
+            <input type="range" id="videoVolume" min="0" max="1" step="0.1" value="1" onchange="cambiarVolumenVideo(this.value)">
+          </div>
+          
+          <button class="control-btn" onclick="toggleFullScreen()">⛶</button>
+        </div>
+      </div>
+
+      <div class="video-pasos">
+        <div class="paso-explicacion">
+          <span style="font-size:2rem; background:#f3b33d; padding:5px 20px; border-radius:40px;">1️⃣</span>
+          <h4 style="margin:15px 0;">Nodo raíz</h4>
+          <p>Primeras ramas representan opciones iniciales. Por ejemplo: 2 tipos de camisa.</p>
+        </div>
+        <div class="paso-explicacion">
+          <span style="font-size:2rem; background:#f3b33d; padding:5px 20px; border-radius:40px;">2️⃣</span>
+          <h4 style="margin:15px 0;">Ramas secundarias</h4>
+          <p>Desde cada nodo salen nuevas opciones. Ej: 3 pantalones para cada camisa.</p>
+        </div>
+        <div class="paso-explicacion">
+          <span style="font-size:2rem; background:#f3b33d; padding:5px 20px; border-radius:40px;">3️⃣</span>
+          <h4 style="margin:15px 0;">Hojas</h4>
+          <p>Al final de cada camino, una hoja representa una combinación única.</p>
+        </div>
+        <div class="paso-explicacion">
+          <span style="font-size:2rem; background:#f3b33d; padding:5px 20px; border-radius:40px;">4️⃣</span>
+          <h4 style="margin:15px 0;">Multiplicación</h4>
+          <p>Total = op1 × op2 × op3 ... 2 camisas × 3 pantalones = 6 combinaciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: EJEMPLOS -->
+  <div id="seccion3" class="seccion">
+    <div class="panel-elegante">
+      <div class="encabezado-panel"><span>📦</span><h3>Ejemplos precargados</h3></div>
+      <div class="ejemplos-grid">
+        <div class="ejemplo-card">
+          <h3>👕 2 camisas, 3 pantalones, 2 zapatos</h3>
+          <button class="audio-btn" onclick="mostrarEjemploEnSeccion([2,3,2],['Camisas','Pantalones','Zapatos'])">Ver ejemplo</button>
+        </div>
+        <div class="ejemplo-card">
+          <h3>🍦 4 sabores, 2 tamaños, 3 toppings</h3>
+          <button class="audio-btn" onclick="mostrarEjemploEnSeccion([4,2,3],['Sabores','Tamaños','Toppings'])">Ver ejemplo</button>
+        </div>
+        <div class="ejemplo-card">
+          <h3>🍽️ 3 entradas, 4 platos, 3 postres, 2 bebidas</h3>
+          <button class="audio-btn" onclick="mostrarEjemploEnSeccion([3,4,3,2],['Entradas','Platos','Postres','Bebidas'])">Ver ejemplo</button>
+        </div>
+      </div>
+      
+      <div id="ejemploArbolContainer" class="ejemplo-arbol-container" style="display:none;">
+        <h3 style="margin-bottom:20px;">🌳 Diagrama del ejemplo</h3>
+        <div class="canvas-wrapper" id="canvasWrapperEjemplo">
+          <canvas id="canvasArbolEjemplo" width="1200" height="800"></canvas>
+        </div>
+        <div class="total-box-ejemplo" id="totalDisplayEjemplo">Total: 0 combinaciones</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: EJERCICIOS -->
+  <div id="seccion4" class="seccion">
+    <div class="panel-elegante">
+      <div class="encabezado-panel"><span>✏️</span><h3>Ejercicios</h3></div>
+      <div class="ejercicios-grid">
+        <div class="ejercicio-card">
+          <h3>🌍 Viaje</h3>
+          <p>3 destinos · 2 transportes · 4 hoteles</p>
+          <input id="resp1" class="input-respuesta" type="number">
+          <button class="btn-verificar" onclick="verificar(1, 24)">Verificar</button>
+          <div id="res1" style="margin-top:15px;"></div>
+        </div>
+        <div class="ejercicio-card">
+          <h3>🎬 Cine</h3>
+          <p>5 pelis · 3 horarios · 2 salas · 4 combos</p>
+          <input id="resp2" class="input-respuesta" type="number">
+          <button class="btn-verificar" onclick="verificar(2, 120)">Verificar</button>
+          <div id="res2" style="margin-top:15px;"></div>
+        </div>
+        <div class="ejercicio-card">
+          <h3>🎵 Música</h3>
+          <p>6 géneros · 4 artistas · 3 álbumes · 2 formatos</p>
+          <input id="resp3" class="input-respuesta" type="number">
+          <button class="btn-verificar" onclick="verificar(3, 144)">Verificar</button>
+          <div id="res3" style="margin-top:15px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ========== VARIABLES GLOBALES ==========
+  let variables = [
+    { nombre: 'Camisas', cantidad: 2 },
+    { nombre: 'Pantalones', cantidad: 3 },
+    { nombre: 'Zapatos', cantidad: 2 }
+  ];
+  
+  let variablesEjemplo = null;
+
+  // Variables para el audio de voz (síntesis)
+  let synth = window.speechSynthesis;
+  let utterance = null;
+  let isPaused = false;
+  let currentTime = 0;
+  let totalDuration = 45; // segundos estimados
+
+  // ========== PESTAÑAS ==========
+  const botones = document.querySelectorAll('.btn-seccion');
+  const secciones = document.querySelectorAll('.seccion');
+  botones.forEach(btn => {
+    btn.addEventListener('click', () => {
+      botones.forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      secciones.forEach(s => s.classList.remove('activa'));
+      document.getElementById('seccion' + btn.dataset.sec).classList.add('activa');
+      
+      if (btn.dataset.sec === '1') {
+        setTimeout(() => dibujarArbol(), 50);
+      }
+      if (btn.dataset.sec === '3' && variablesEjemplo) {
+        setTimeout(() => dibujarArbolEjemplo(), 50);
+      }
+    });
+  });
+
+  // ========== AUDIO CON VOZ (SERIO, SIN MÚSICA) ==========
+  const playBtn = document.getElementById('playAudioBtn');
+  const pauseBtn = document.getElementById('pauseAudioBtn');
+  const stopBtn = document.getElementById('stopAudioBtn');
+  const progressFill = document.getElementById('audioProgressFill');
+  const progressBar = document.getElementById('audioProgressBar');
+  const timeDisplay = document.getElementById('audioTimeDisplay');
+  const volumeControl = document.getElementById('audioVolume');
+
+  // Función para obtener el texto de la definición
+  function getDefinicionTexto() {
+    return "Diagrama de árbol: Un diagrama de árbol es una representación gráfica utilizada para mostrar todos los posibles resultados de un experimento aleatorio de manera estructurada y organizada. Es una representación visual del espacio muestral, una herramienta que ayuda a enumerar los resultados de un experimento secuencial y calcular sus probabilidades. Cada rama es una opción, y las hojas son resultados finales.";
+  }
+
+  // Crear y configurar utterance
+  function crearUtterance() {
+    utterance = new SpeechSynthesisUtterance(getDefinicionTexto());
+    utterance.lang = 'es-ES';
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    utterance.volume = volumeControl.value;
+    
+    utterance.onstart = function() {
+      // Iniciar simulación de progreso
+      updateProgress();
+    };
+    
+    utterance.onend = function() {
+      progressFill.style.width = '0%';
+      timeDisplay.textContent = '0:00 / 0:45';
+    };
+    
+    utterance.onboundary = function(event) {
+      // Aproximación de progreso basado en caracteres
+      const charIndex = event.charIndex;
+      const totalLength = getDefinicionTexto().length;
+      const percent = (charIndex / totalLength) * 100;
+      progressFill.style.width = percent + '%';
+      
+      const elapsed = (charIndex / totalLength) * totalDuration;
+      const mins = Math.floor(elapsed / 60);
+      const secs = Math.floor(elapsed % 60);
+      timeDisplay.textContent = `${mins}:${secs.toString().padStart(2,'0')} / 0:45`;
+    };
+  }
+
+  // Actualizar progreso (simulado)
+  function updateProgress() {
+    if (!synth.speaking) return;
+    
+    const interval = setInterval(() => {
+      if (!synth.speaking || isPaused) {
+        clearInterval(interval);
+        return;
+      }
+      
+      // Simulación simple - no podemos obtener tiempo real de síntesis de voz
+    }, 100);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (synth.speaking && !isPaused) {
+      // Ya está hablando
+      return;
+    }
+    
+    if (isPaused) {
+      synth.resume();
+      isPaused = false;
+    } else {
+      // Cancelar cualquier síntesis anterior
+      synth.cancel();
+      crearUtterance();
+      synth.speak(utterance);
+    }
+  });
+
+  pauseBtn.addEventListener('click', () => {
+    if (synth.speaking && !isPaused) {
+      synth.pause();
+      isPaused = true;
+    }
+  });
+
+  stopBtn.addEventListener('click', () => {
+    synth.cancel();
+    isPaused = false;
+    progressFill.style.width = '0%';
+    timeDisplay.textContent = '0:00 / 0:45';
+  });
+
+  volumeControl.addEventListener('input', function() {
+    if (utterance) {
+      utterance.volume = this.value;
+    }
+  });
+
+  progressBar.addEventListener('click', function(e) {
+    // La API de síntesis de voz no permite búsqueda, así que reiniciamos
+    if (synth.speaking) {
+      synth.cancel();
+      crearUtterance();
+      synth.speak(utterance);
+    }
+  });
+
+  // ========== VIDEO CON CONTROLES ==========
+  const video = document.getElementById('miVideo');
+  const videoProgress = document.getElementById('videoProgressFill');
+  const videoTimeDisplay = document.getElementById('videoTimeDisplay');
+  
+  if (video) {
+    video.addEventListener('timeupdate', function() {
+      if (video.duration) {
+        const percent = (video.currentTime / video.duration) * 100;
+        videoProgress.style.width = percent + '%';
+        
+        const mins = Math.floor(video.currentTime / 60);
+        const secs = Math.floor(video.currentTime % 60);
+        const durMins = Math.floor(video.duration / 60);
+        const durSecs = Math.floor(video.duration % 60);
+        
+        videoTimeDisplay.textContent = 
+          `${mins}:${secs.toString().padStart(2,'0')} / ${durMins}:${durSecs.toString().padStart(2,'0')}`;
+      }
+    });
+  }
+
+  window.seekVideo = function(event) {
+    const bar = event.currentTarget;
+    const clickX = event.clientX - bar.getBoundingClientRect().left;
+    const percent = clickX / bar.offsetWidth;
+    if (video) {
+      video.currentTime = percent * video.duration;
+    }
+  };
+
+  window.cambiarVolumenVideo = function(val) {
+    if (video) {
+      video.volume = val;
+    }
+  };
+
+  window.toggleFullScreen = function() {
+    if (video) {
+      if (video.requestFullscreen) {
+        video.requestFullscreen();
+      }
+    }
+  };
+
+  // ========== MINI PANEL ==========
+  function renderVariablesMini() {
+    const container = document.getElementById('variablesMini');
+    if (!container) return;
+    container.innerHTML = '';
+    variables.forEach((v, i) => {
+      const card = document.createElement('div');
+      card.style.background = '#dff3fb';
+      card.style.padding = '20px';
+      card.style.borderRadius = '40px';
+      card.style.minWidth = '180px';
+      card.innerHTML = `
+        <strong>Nivel ${i+1}</strong><br>
+        <input type="text" value="${v.nombre}" style="width:100%; padding:8px; border-radius:30px; margin:8px 0;" onchange="cambiarVar(${i}, 'nombre', this.value)">
+        <label>Opciones:</label>
+        <input type="number" min="1" max="6" value="${v.cantidad}" style="width:80px; padding:8px; border-radius:30px;" onchange="cambiarVar(${i}, 'cantidad', parseInt(this.value)||1)">
+      `;
+      container.appendChild(card);
+    });
+
+    const btnDiv = document.createElement('div');
+    btnDiv.style.marginTop = '20px';
+    btnDiv.innerHTML = `
+      <button class="audio-btn" onclick="agregarVariable()">➕ Agregar nivel</button>
+      <button class="audio-btn stop" onclick="eliminarVariable()">➖ Eliminar nivel</button>
+    `;
+    container.appendChild(btnDiv);
+  }
+
+  window.cambiarVar = (idx, prop, val) => {
+    if (prop === 'cantidad') val = Math.min(6, Math.max(1, val));
+    variables[idx][prop] = val;
+    dibujarArbol();
+  };
+
+  window.agregarVariable = () => {
+    if (variables.length < 6) {
+      variables.push({ nombre: `Nivel ${variables.length+1}`, cantidad: 2 });
+      renderVariablesMini();
+      dibujarArbol();
+    } else alert('Máximo 6 niveles');
+  };
+
+  window.eliminarVariable = () => {
+    if (variables.length > 2) {
+      variables.pop();
+      renderVariablesMini();
+      dibujarArbol();
+    } else alert('Debe haber al menos 2 niveles');
+  };
+
+  window.actualizarYdibujarArbol = () => {
+    dibujarArbol();
+  };
+
+  // ========== MOSTRAR EJEMPLO ==========
+  window.mostrarEjemploEnSeccion = (cantidades, nombres) => {
+    variablesEjemplo = cantidades.map((c, i) => ({ nombre: nombres[i], cantidad: c }));
+    document.getElementById('ejemploArbolContainer').style.display = 'block';
+    setTimeout(() => dibujarArbolEjemplo(), 50);
+  };
+
+  // ========== DIBUJAR ÁRBOL ==========
+  function calcularDimensionesCanvas(vars) {
+    if (!vars || vars.length === 0) return { width: 1200, height: 800 };
+    const anchoBase = 250;
+    const anchoTotal = (vars.length + 1) * anchoBase + 200;
+    let maxRamas = 1;
+    vars.forEach(v => maxRamas = Math.max(maxRamas, v.cantidad));
+    let alturaEstimada = 400 + (maxRamas * 50 * Math.max(1, vars.length - 1));
+    return {
+      width: Math.min(2200, Math.max(1200, anchoTotal)),
+      height: Math.min(1200, Math.max(600, alturaEstimada))
+    };
+  }
+
+  function dibujarArbol() {
+    const canvas = document.getElementById('canvasArbol');
+    if (!canvas) return;
+    
+    const dims = calcularDimensionesCanvas(variables);
+    canvas.width = dims.width;
+    canvas.height = dims.height;
+    
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (!variables.length) return;
+    
+    const startX = 120;
+    const startY = canvas.height / 2;
+    const nivelDist = Math.min(220, (canvas.width - 200) / (variables.length + 1));
+    
+    let total = 1;
+    variables.forEach(v => total *= v.cantidad);
+    document.getElementById('totalDisplay').innerText = `Total: ${total} combinaciones`;
+
+    function dibujarNodo(x, y, nivel, camino, bandaMin, bandaMax) {
+      if (nivel >= variables.length) {
+        ctx.fillStyle = '#2a9d8f';
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle = '#043b45';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`[${camino.join('-')}]`, x+10, y-10);
+        return;
+      }
+
+      ctx.fillStyle = '#f3b33d';
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, 2*Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#000';
+      ctx.font = 'bold 12px Segoe UI';
+      ctx.fillText(variables[nivel].nombre, x-35, y-25);
+
+      const cant = variables[nivel].cantidad;
+      const espacioRama = (bandaMax - bandaMin) / cant;
+      
+      for (let i=0; i<cant; i++) {
+        const centroRama = bandaMin + (i + 0.5) * espacioRama;
+        let nextY = centroRama;
+        let nextX = x + nivelDist;
+
+        if (nextY < 60) nextY = 60;
+        if (nextY > canvas.height - 60) nextY = canvas.height - 60;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(nextX, nextY);
+        ctx.strokeStyle = '#1a759f';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#b95b0e';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`${variables[nivel].nombre.substring(0,3)}${i+1}`, (x+nextX)/2 - 25, (y+nextY)/2 - 10);
+
+        const nuevaBandaMin = Math.max(60, nextY - espacioRama/2);
+        const nuevaBandaMax = Math.min(canvas.height - 60, nextY + espacioRama/2);
+        
+        dibujarNodo(nextX, nextY, nivel+1, [...camino, i+1], nuevaBandaMin, nuevaBandaMax);
+      }
+    }
+
+    dibujarNodo(startX, startY, 0, [], 80, canvas.height-80);
+  }
+
+  function dibujarArbolEjemplo() {
+    const canvas = document.getElementById('canvasArbolEjemplo');
+    if (!canvas || !variablesEjemplo) return;
+    
+    const dims = calcularDimensionesCanvas(variablesEjemplo);
+    canvas.width = dims.width;
+    canvas.height = dims.height;
+    
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (variablesEjemplo.length === 0) return;
+    
+    const startX = 120;
+    const startY = canvas.height / 2;
+    const nivelDist = Math.min(220, (canvas.width - 200) / (variablesEjemplo.length + 1));
+
+    let total = 1;
+    variablesEjemplo.forEach(v => total *= v.cantidad);
+    document.getElementById('totalDisplayEjemplo').innerText = `Total: ${total} combinaciones`;
+
+    function dibujarNodo(x, y, nivel, camino, bandaMin, bandaMax) {
+      if (nivel >= variablesEjemplo.length) {
+        ctx.fillStyle = '#2a9d8f';
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle = '#043b45';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`[${camino.join('-')}]`, x+10, y-10);
+        return;
+      }
+
+      ctx.fillStyle = '#f3b33d';
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, 2*Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#000';
+      ctx.font = 'bold 12px Segoe UI';
+      ctx.fillText(variablesEjemplo[nivel].nombre, x-35, y-25);
+
+      const cant = variablesEjemplo[nivel].cantidad;
+      const espacioRama = (bandaMax - bandaMin) / cant;
+      
+      for (let i=0; i<cant; i++) {
+        const centroRama = bandaMin + (i + 0.5) * espacioRama;
+        let nextY = centroRama;
+        let nextX = x + nivelDist;
+
+        if (nextY < 60) nextY = 60;
+        if (nextY > canvas.height - 60) nextY = canvas.height - 60;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(nextX, nextY);
+        ctx.strokeStyle = '#1a759f';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#b95b0e';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`${variablesEjemplo[nivel].nombre.substring(0,3)}${i+1}`, (x+nextX)/2 - 25, (y+nextY)/2 - 10);
+
+        const nuevaBandaMin = Math.max(60, nextY - espacioRama/2);
+        const nuevaBandaMax = Math.min(canvas.height - 60, nextY + espacioRama/2);
+        
+        dibujarNodo(nextX, nextY, nivel+1, [...camino, i+1], nuevaBandaMin, nuevaBandaMax);
+      }
+    }
+
+    dibujarNodo(startX, startY, 0, [], 80, canvas.height-80);
+  }
+
+  // ========== EJERCICIOS ==========
+  window.verificar = (num, correcto) => {
+    const val = parseInt(document.getElementById(`resp${num}`).value);
+    const div = document.getElementById(`res${num}`);
+    if (val === correcto) {
+      div.innerHTML = '✅ Correcto';
+      div.style.color = 'green';
+    } else {
+      div.innerHTML = `❌ Incorrecto (${correcto})`;
+      div.style.color = '#b13030';
+    }
+  };
+
+  // ========== INICIALIZAR ==========
+  window.onload = () => {
+    renderVariablesMini();
+    dibujarArbol();
+  };
+</script>
+</body>
+</html>
