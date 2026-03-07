@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Módulo: Diagrama de Árbol · Probabilidad</title>
+  
+  <!-- Favicon de la UdeA -->
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Escudo-UdeA.svg/500px-Escudo-UdeA.svg.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Escudo-UdeA.svg/500px-Escudo-UdeA.svg.png">
+  
+  <!-- Font Awesome para iconos (opcional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     body {
@@ -11,6 +19,7 @@
       background: linear-gradient(145deg, #e2f0f5 0%, #cae3ed 100%);
       min-height: 100vh;
       color: #103b4b;
+      font-weight: bold;
     }
     .contenedor-modulo {
       max-width: 1400px;
@@ -58,15 +67,15 @@
     }
 
     .titulos-container h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
+      font-size: 3.8rem;
+      font-weight: 800;
       color: #0f6c7e;
       margin-bottom: 5px;
     }
 
     .titulos-container h2 {
-      font-size: 2.2rem;
-      font-weight: 500;
+      font-size: 2.8rem;
+      font-weight: 700;
       color: #b4510a;
     }
 
@@ -82,8 +91,8 @@
       background: #dcf0f7;
       border: none;
       padding: 18px 40px;
-      font-size: 1.4rem;
-      font-weight: 600;
+      font-size: 1.6rem;
+      font-weight: 700;
       border-radius: 70px;
       color: #115768;
       cursor: pointer;
@@ -119,7 +128,11 @@
       padding-bottom: 15px;
       margin-bottom: 25px;
     }
-    .encabezado-panel h3 { font-size: 2rem; color: #024855; }
+    .encabezado-panel h3 { 
+      font-size: 2.4rem; 
+      color: #024855; 
+      font-weight: bold;
+    }
 
     /* definición */
     .definicion-grid {
@@ -132,8 +145,10 @@
       background: #effaff;
       padding: 25px;
       border-radius: 40px;
-      font-size: 1.25rem;
+      font-size: 1.6rem;
       margin-bottom: 20px;
+      font-weight: bold;
+      line-height: 1.5;
     }
     .destacado-multi {
       flex: 1;
@@ -141,8 +156,8 @@
       color: white;
       padding: 30px;
       border-radius: 50px;
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-size: 1.8rem;
+      font-weight: 700;
     }
     
     /* REPRODUCTOR DE VOZ (SERIO, SIN MÚSICA) */
@@ -155,8 +170,8 @@
     }
     
     .audio-title {
-      font-size: 1.3rem;
-      font-weight: 600;
+      font-size: 1.6rem;
+      font-weight: 700;
       color: #024855;
       margin-bottom: 15px;
       display: flex;
@@ -177,15 +192,15 @@
       border: none;
       padding: 14px 22px;
       border-radius: 50px;
-      font-weight: 600;
-      font-size: 1.1rem;
+      font-weight: 700;
+      font-size: 1.3rem;
       cursor: pointer;
       border-bottom: 4px solid #0b5563;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-width: 100px;
+      min-width: 120px;
       justify-content: center;
     }
     
@@ -230,9 +245,10 @@
     
     .time-label {
       font-family: monospace;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       color: #024855;
-      min-width: 85px;
+      min-width: 100px;
+      font-weight: bold;
     }
     
     .volume-control {
@@ -242,6 +258,11 @@
       background: white;
       padding: 8px 15px;
       border-radius: 40px;
+    }
+    
+    .volume-control span {
+      font-weight: bold;
+      font-size: 1.2rem;
     }
     
     .volume-control input {
@@ -260,7 +281,7 @@
       border: 4px solid #f3b33d;
     }
     .video-titulo {
-      font-size: 2.5rem;
+      font-size: 2.8rem;
       font-weight: 800;
       margin-bottom: 30px;
       display: flex;
@@ -273,7 +294,8 @@
       color: #03323e;
       padding: 12px 35px;
       border-radius: 70px;
-      font-size: 1.6rem;
+      font-size: 2rem;
+      font-weight: bold;
     }
     .video-frame {
       width: 100%;
@@ -306,15 +328,16 @@
       background: #2a5f6e;
       border: none;
       color: white;
-      font-size: 1.3rem;
-      width: 45px;
-      height: 45px;
+      font-size: 1.5rem;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s;
+      font-weight: bold;
     }
     
     .control-btn:hover {
@@ -342,14 +365,20 @@
     .video-time-display {
       color: #e0e0e0;
       font-family: monospace;
-      font-size: 1.1rem;
-      min-width: 120px;
+      font-size: 1.3rem;
+      min-width: 140px;
+      font-weight: bold;
     }
     
     .video-volume-control {
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    
+    .video-volume-control span {
+      font-weight: bold;
+      font-size: 1.3rem;
     }
     
     .video-volume-control input {
@@ -373,6 +402,18 @@
       flex: 1 1 240px;
       border-left: 15px solid #f3b33d;
     }
+    
+    .paso-explicacion h4 {
+      font-size: 1.8rem;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    
+    .paso-explicacion p {
+      font-size: 1.4rem;
+      font-weight: bold;
+      line-height: 1.4;
+    }
 
     /* ejemplos cards */
     .ejemplos-grid, .ejercicios-grid {
@@ -386,6 +427,18 @@
       border-radius: 50px;
       padding: 30px;
       box-shadow: 0 12px 0 #97b7c2;
+    }
+    
+    .ejemplo-card h3, .ejercicio-card h3 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    
+    .ejemplo-card p, .ejercicio-card p {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 20px;
     }
 
     .ejemplo-arbol-container {
@@ -425,7 +478,7 @@
     
     .total-box, .total-box-ejemplo {
       background: #f3b33d;
-      font-size: 2rem;
+      font-size: 2.4rem;
       padding: 20px 40px;
       border-radius: 70px;
       font-weight: 800;
@@ -436,10 +489,11 @@
     .input-respuesta {
       width: 100px;
       padding: 15px;
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       border-radius: 50px;
       border: 3px solid #f3b33d;
       text-align: center;
+      font-weight: bold;
     }
     .btn-verificar {
       background: #118c9e;
@@ -449,6 +503,105 @@
       border-radius: 60px;
       font-weight: bold;
       cursor: pointer;
+      font-size: 1.4rem;
+      margin-top: 10px;
+    }
+
+    /* Footer - Pie de página con créditos */
+    .footer {
+      margin-top: 40px;
+      padding: 20px 0 10px 0;
+      border-top: 2px solid rgba(102, 126, 234, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: white;
+      border-radius: 60px;
+      padding: 30px;
+    }
+
+    .footer-text {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background-color: #f0f8ff;
+      padding: 10px 25px;
+      border-radius: 50px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .footer-logo span {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #0f6c7e;
+    }
+
+    /* Negrita para todos los elementos */
+    body, div, span, a, li, td, th, caption, p, h1, h2, h3, h4, button, input, label {
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contenedor-modulo {
+        padding: 15px;
+      }
+      
+      .cabecera-modulo {
+        padding: 15px 20px;
+      }
+      
+      .titulos-container h1 {
+        font-size: 2.5rem;
+      }
+      
+      .titulos-container h2 {
+        font-size: 2rem;
+      }
+      
+      .btn-seccion {
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        min-width: 140px;
+      }
+      
+      .panel-elegante {
+        padding: 20px;
+      }
+      
+      .definicion-texto p {
+        font-size: 1.3rem;
+      }
+      
+      .footer-text {
+        font-size: 1.3rem;
+      }
+      
+      .footer-logo img {
+        width: 35px;
+        height: 35px;
+      }
+      
+      .footer-logo span {
+        font-size: 1.2rem;
+      }
     }
   </style>
 </head>
@@ -498,7 +651,7 @@
       <!-- REPRODUCTOR DE VOZ CON LA DEFINICIÓN (SERIO, SIN MÚSICA) -->
       <div class="audio-player-container">
         <div class="audio-title">
-          <span>🔊</span> Escucha la definición (voz sintética)
+          <span>🔊</span> Escucha la definición
         </div>
         
         <div class="audio-controls">
@@ -517,13 +670,13 @@
             </div>
           </div>
         </div>
-        <p style="margin-top:10px; font-size:0.9rem; color:#0a4b5a;">
+        <p style="margin-top:10px; font-size:1.2rem; color:#0a4b5a; font-weight:bold;">Presiona reproducir para escuchar la explicación</p>
       </div>
     </div>
 
     <!-- Árbol interactivo principal -->
     <div class="panel-elegante">
-      <h3 style="margin-bottom:20px;">⚙️ Construye tu propio árbol</h3>
+      <h3 style="margin-bottom:20px; font-size:2.2rem;">⚙️ Construye tu propio árbol</h3>
       <div id="variablesMini" style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:25px;"></div>
       <button class="audio-btn" onclick="actualizarYdibujarArbol()">🌳 Generar diagrama de árbol</button>
       <div class="canvas-wrapper-principal" id="canvasWrapperPrincipal">
@@ -613,7 +766,7 @@
       </div>
       
       <div id="ejemploArbolContainer" class="ejemplo-arbol-container" style="display:none;">
-        <h3 style="margin-bottom:20px;">🌳 Diagrama del ejemplo</h3>
+        <h3 style="margin-bottom:20px; font-size:2.2rem;">🌳 Diagrama del ejemplo</h3>
         <div class="canvas-wrapper" id="canvasWrapperEjemplo">
           <canvas id="canvasArbolEjemplo" width="1200" height="800"></canvas>
         </div>
@@ -632,23 +785,34 @@
           <p>3 destinos · 2 transportes · 4 hoteles</p>
           <input id="resp1" class="input-respuesta" type="number">
           <button class="btn-verificar" onclick="verificar(1, 24)">Verificar</button>
-          <div id="res1" style="margin-top:15px;"></div>
+          <div id="res1" style="margin-top:15px; font-size:1.4rem;"></div>
         </div>
         <div class="ejercicio-card">
           <h3>🎬 Cine</h3>
           <p>5 pelis · 3 horarios · 2 salas · 4 combos</p>
           <input id="resp2" class="input-respuesta" type="number">
           <button class="btn-verificar" onclick="verificar(2, 120)">Verificar</button>
-          <div id="res2" style="margin-top:15px;"></div>
+          <div id="res2" style="margin-top:15px; font-size:1.4rem;"></div>
         </div>
         <div class="ejercicio-card">
           <h3>🎵 Música</h3>
           <p>6 géneros · 4 artistas · 3 álbumes · 2 formatos</p>
           <input id="resp3" class="input-respuesta" type="number">
           <button class="btn-verificar" onclick="verificar(3, 144)">Verificar</button>
-          <div id="res3" style="margin-top:15px;"></div>
+          <div id="res3" style="margin-top:15px; font-size:1.4rem;"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- FOOTER - CRÉDITOS (visible en todas las sesiones) -->
+  <div class="footer">
+    <div class="footer-text">
+      Hecho por un grupo de estudiantes del curso de<br>Seminario Didáctica de la Estadística
+    </div>
+    <div class="footer-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Escudo-UdeA.svg/500px-Escudo-UdeA.svg.png" alt="Logo UdeA">
+      <span>Universidad de Antioquia</span>
     </div>
   </div>
 
@@ -853,10 +1017,10 @@
       card.style.borderRadius = '40px';
       card.style.minWidth = '180px';
       card.innerHTML = `
-        <strong>Nivel ${i+1}</strong><br>
-        <input type="text" value="${v.nombre}" style="width:100%; padding:8px; border-radius:30px; margin:8px 0;" onchange="cambiarVar(${i}, 'nombre', this.value)">
-        <label>Opciones:</label>
-        <input type="number" min="1" max="6" value="${v.cantidad}" style="width:80px; padding:8px; border-radius:30px;" onchange="cambiarVar(${i}, 'cantidad', parseInt(this.value)||1)">
+        <strong style="font-size:1.4rem;">Nivel ${i+1}</strong><br>
+        <input type="text" value="${v.nombre}" style="width:100%; padding:10px; border-radius:30px; margin:8px 0; font-size:1.2rem; font-weight:bold;" onchange="cambiarVar(${i}, 'nombre', this.value)">
+        <label style="font-size:1.2rem;">Opciones:</label>
+        <input type="number" min="1" max="6" value="${v.cantidad}" style="width:80px; padding:10px; border-radius:30px; font-size:1.2rem; font-weight:bold;" onchange="cambiarVar(${i}, 'cantidad', parseInt(this.value)||1)">
       `;
       container.appendChild(card);
     });
@@ -1070,9 +1234,11 @@
     if (val === correcto) {
       div.innerHTML = '✅ Correcto';
       div.style.color = 'green';
+      div.style.fontWeight = 'bold';
     } else {
-      div.innerHTML = `❌ Incorrecto (${correcto})`;
+      div.innerHTML = `❌ Incorrecto (debe ser ${correcto})`;
       div.style.color = '#b13030';
+      div.style.fontWeight = 'bold';
     }
   };
 
@@ -1080,6 +1246,9 @@
   window.onload = () => {
     renderVariablesMini();
     dibujarArbol();
+    
+    // Aplicar negrita a todos los elementos
+    document.body.style.fontWeight = 'bold';
   };
 </script>
 </body>
